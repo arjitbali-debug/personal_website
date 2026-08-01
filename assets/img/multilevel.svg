@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="t d">
+<title id="t">Seven-level interleaved inverter</title><desc id="d">A stepped multilevel waveform, interleaved phases, and reduced filter burden.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0e2a46"/><stop offset="1" stop-color="#07111f"/></linearGradient><linearGradient id="wave" x1="0" x2="1"><stop stop-color="#6ec8ff"/><stop offset=".6" stop-color="#2ca7f7"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient></defs>
+<rect width="900" height="560" rx="34" fill="url(#bg)"/>
+<g opacity=".12" stroke="#a9b7ca"><path d="M50 100H850M50 180H850M50 260H850M50 340H850M50 420H850"/><path d="M100 65V470M200 65V470M300 65V470M400 65V470M500 65V470M600 65V470M700 65V470M800 65V470"/></g>
+<text x="62" y="57" fill="#a9b7ca" font-family="Arial" font-size="22" font-weight="700">7-LEVEL INTERLEAVED I-HANPC</text>
+<path d="M80 360H140V320H200V280H260V240H320V200H380V160H440V120H500V160H560V200H620V240H680V280H740V320H800V360H840" fill="none" stroke="url(#wave)" stroke-width="8" stroke-linejoin="round"/>
+<path d="M80 372C165 372 180 148 260 148S355 372 440 372s95-224 180-224 95 224 180 224" fill="none" stroke="#69e0b7" stroke-width="3" stroke-dasharray="8 9" opacity=".78"/>
+<g transform="translate(70 442)"><rect width="215" height="66" rx="16" fill="#102138" stroke="#6ec8ff" stroke-opacity=".45"/><text x="22" y="27" fill="#6ec8ff" font-family="Arial" font-size="17" font-weight="700">600 kHz</text><text x="22" y="49" fill="#a9b7ca" font-family="Arial" font-size="13">effective output switching</text></g>
+<g transform="translate(340 442)"><rect width="215" height="66" rx="16" fill="#102138" stroke="#69e0b7" stroke-opacity=".45"/><text x="22" y="27" fill="#69e0b7" font-family="Arial" font-size="17" font-weight="700">98.8%</text><text x="22" y="49" fill="#a9b7ca" font-family="Arial" font-size="13">peak prototype efficiency</text></g>
+<g transform="translate(610 442)"><rect width="215" height="66" rx="16" fill="#102138" stroke="#ff7a2f" stroke-opacity=".5"/><text x="22" y="27" fill="#ff9b62" font-family="Arial" font-size="17" font-weight="700">~25% lower</text><text x="22" y="49" fill="#a9b7ca" font-family="Arial" font-size="13">DC-link capacitor RMS current</text></g>
+</svg>

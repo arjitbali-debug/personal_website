@@ -1,0 +1,4 @@
+Add the public COMPEL 2026 poster as:
+arjit-bali-compel-2026-poster.pdf
+
+Then update the links described in the root README.md.
