@@ -16,5 +16,5 @@ The homepage and four case studies use `assets/css/styles.css`. The public résu
 ## Credits
 
 - Portrait via the [Stillwell Power Group](https://stillwell.ece.illinois.edu/people/arjit-bali/).
-- Prototype photo via [Illinois CEME](https://ceme.ece.illinois.edu/files/2023/05/I-HANPC-PCB.jpg).
-- DM Sans and Source Serif 4 are self-hosted. Their Open Font Licenses are in `assets/fonts/`.
+- Inverter board image via [Illinois CEME](https://ceme.ece.illinois.edu/files/2023/05/I-HANPC-PCB.jpg).
+- Geist is self-hosted. Its Open Font License is in `assets/fonts/`.
