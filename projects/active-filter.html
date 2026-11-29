@@ -1,24 +1,102 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" id="top">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Active-Filter Motor Drive | Arjit “AJ” Bali</title>
-  <meta name="description" content="AJ Bali's dual-FOC active-filter motor-drive research for high-frequency, low-inductance electric propulsion machines.">
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Active-filter motor drive | Arjit Bali</title>
+  <meta name="description" content="I’m building a motor drive that uses one inverter to supply most of the motor current and a second, faster inverter to cancel switching ripple.">
+  <meta name="theme-color" content="#f8f8f4">
+  <link rel="canonical" href="https://arjitbali-debug.github.io/personal_website/projects/active-filter.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a><div class="progress"></div>
-<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html"><span class="brand-mark">AJ</span><span class="brand-copy">Arjit Bali<small>Project case study</small></span></a><nav class="nav" data-nav><a href="../index.html#story">Story</a><a href="../index.html#research">Research</a><a href="../index.html#publications">Publications</a><a href="../index.html#contact">Contact</a></nav><div class="nav-actions"><a class="btn btn-small btn-secondary" href="../assets/files/arjit-bali-resume.pdf">Résumé</a><button class="icon-btn" data-theme-toggle aria-label="Switch theme">☀</button><button class="menu-btn" data-menu-toggle aria-expanded="false">☰</button></div></div></header>
-<main id="main">
-<section class="page-hero"><div class="container page-hero-grid"><div class="reveal"><div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="../index.html#research">Research</a><span>›</span><span>Active-filter motor drive</span></div><span class="eyebrow">Ph.D. research • 2024–Present</span><h1>Dual-FOC active-filter motor drive.</h1><p class="lede">A partial-power-processing propulsion architecture that separates bulk power delivery from high-bandwidth waveform cleanup.</p><div class="tag-row"><span class="tag">Dual inverter</span><span class="tag">Field-oriented control</span><span class="tag">GaN</span><span class="tag">PMSM</span><span class="tag">Electric aviation</span></div><div class="btn-row"><a class="btn btn-primary" href="mailto:arjitb2@illinois.edu?subject=Active-filter motor-drive research">Discuss this work</a><a class="btn btn-secondary" href="../index.html#publications">Publication list</a></div></div><div class="project-visual reveal"><img src="../assets/img/active-filter.svg" alt="Main and auxiliary inverters connected to a motor"></div></div><div class="container fact-strip reveal"><div class="fact"><strong>Main + auxiliary</strong><span>Two complementary inverter branches</span></div><div class="fact"><strong>Partial power</strong><span>Fast stage processes a fraction of total power</span></div><div class="fact"><strong>Dual FOC</strong><span>Independent branch-current regulation</span></div><div class="fact"><strong>Best Poster</strong><span>IEEE COMPEL 2026, Cambridge</span></div></div></section>
-<section class="section"><div class="container content-grid"><aside class="toc reveal"><strong>On this page</strong><a href="#problem">The problem</a><a href="#architecture">Architecture</a><a href="#control">Control strategy</a><a href="#prototype">Prototype</a><a href="#contribution">My contribution</a><a href="#next">What comes next</a></aside><article>
-<section class="article-section reveal" id="problem"><span class="eyebrow">01 • The problem</span><h2>High-power-density machines create a filtering challenge.</h2><p>High-frequency, slotless permanent-magnet machines can offer compelling power density for electric propulsion, but their low phase inductance allows inverter switching ripple to flow directly into the machine. A conventional solution—larger passive filtering—can erode the mass and volume advantages that motivated the machine design.</p><div class="callout"><p><strong>Design question:</strong> Can the drive preserve the efficiency and power-handling advantages of a conventional main inverter while using a smaller, faster stage only where high bandwidth is truly needed?</p></div></section>
-<section class="article-section reveal" id="architecture"><span class="eyebrow">02 • Architecture</span><h2>Separate bulk power from harmonic compensation.</h2><p>The proposed architecture places two inverter branches in parallel at the motor-side point of common coupling:</p><ul><li>A <strong>main inverter</strong> supplies most of the fundamental machine current and processes the majority of the system power.</li><li>A <strong>fast auxiliary inverter</strong> injects compensating current to cancel switching ripple and improve motor-terminal current quality.</li><li>Branch inductors shape the current dynamics and support independent regulation.</li><li>The architecture can operate in ripple-only compensation or with commanded fundamental-current sharing.</li></ul><p>This division of labor creates a system-level trade: the main stage can prioritize efficiency and voltage capability, while the auxiliary stage can prioritize switching speed and bandwidth.</p></section>
-<section class="article-section reveal" id="control"><span class="eyebrow">03 • Control</span><h2>Dual field-oriented control turns current sharing into a design variable.</h2><p>Each inverter branch is regulated in the rotating reference frame. The main branch tracks its assigned fundamental-current component, while the auxiliary branch tracks both its commanded fundamental share and the ripple-compensation current. A circulating-current control objective prevents the two sources from fighting each other.</p><div class="results-grid"><div class="result-card"><strong>100:0</strong><span>Main branch supplies the commanded fundamental current</span></div><div class="result-card"><strong>80:20</strong><span>Auxiliary branch shares part of the fundamental load</span></div><div class="result-card"><strong>50:50</strong><span>Balanced current sharing for extended operating studies</span></div></div></section>
-<section class="article-section reveal" id="prototype"><span class="eyebrow">04 • Experimental platform</span><h2>A hardware-oriented control and validation program.</h2><p>The COMPEL 2026 study used a low-voltage experimental platform to verify branch-current control, harmonic compensation, and current-sharing behavior before scaling the architecture toward higher voltage and cryogenic integration.</p><ul><li>Main inverter switching around 10 kHz</li><li>Fast auxiliary inverter switching up to approximately 250 kHz</li><li>High-bandwidth auxiliary current regulation</li><li>Low-inductance motor-drive test conditions</li><li>Simulation-to-hardware correlation across multiple current-sharing modes</li></ul><p>The work received the Best Poster Award at the 2026 IEEE Workshop on Control and Modeling for Power Electronics (COMPEL) at the University of Cambridge.</p></section>
-<section class="article-section reveal" id="contribution"><span class="eyebrow">05 • My contribution</span><h2>Architecture, controls, hardware, and experimental closure.</h2><ul><li>Developed and evaluated the active-filter motor-drive architecture.</li><li>Designed branch-current and dual-FOC control strategies.</li><li>Built PLECS/MATLAB/Simulink models and defined test cases.</li><li>Implemented FPGA/embedded control and synchronized PWM workflows.</li><li>Designed and brought up auxiliary-inverter hardware and sensing interfaces.</li><li>Planned experiments, analyzed waveforms, and communicated the results through paper and poster presentation.</li></ul></section>
-<section class="article-section reveal" id="next"><span class="eyebrow">06 • Next steps</span><h2>From laboratory validation to high-voltage, cryogenic propulsion.</h2><p>The longer-term objective is a two-stage active-filter architecture suitable for multi-kilovolt DC buses and cryogenically cooled machines. Current work includes scaling the auxiliary converter, integrating multilevel GaN hardware, co-designing the thermal and electrical system, and addressing EMI and fault-management constraints relevant to aerospace propulsion.</p><div class="btn-row"><a class="btn btn-primary" href="../index.html#contact">Start a technical conversation</a><a class="btn btn-secondary" href="multilevel-inverter.html">Next: multilevel inverter →</a></div></section>
-</article></div></section>
-</main>
-<footer class="site-footer"><div class="container footer-row"><div>© <span data-current-year>2026</span> Arjit Bali</div><div class="footer-links"><a href="../index.html">Home</a><a href="../index.html#research">Research</a><a href="mailto:arjitb2@illinois.edu">Email</a></div></div></footer><script src="../assets/js/main.js"></script>
-</body></html>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../index.html" aria-label="AJ Bali home">AJ Bali</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../index.html#research">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#story">About</a>
+      </nav>
+      <a class="header-contact" href="../index.html#contact">Contact</a>
+    </div>
+  </header>
+  <main id="main" class="wrap project-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html#research">Work</a>
+    </nav>
+    <article>
+      <header class="project-intro">
+        <p class="label">Ph.D. research · Stillwell Power Group</p>
+        <h1>Active-filter motor drive</h1>
+        <p class="project-deck">I’m building a motor drive that uses one inverter to supply most of the motor current and a second, faster inverter to cancel switching ripple.</p>
+      </header>
+      <div class="project-body">
+        <section id="problem">
+          <h2>Why low inductance matters</h2>
+          <p>Low-inductance motors are attractive for high-frequency electric propulsion, but the windings provide little filtering of inverter switching ripple. A larger series inductor can clean up the current at the cost of mass and volume. I wanted to find out how much of that filtering a second inverter could do.</p>
+        </section>
+
+        <section id="architecture">
+          <h2>Splitting the work between two inverters</h2>
+          <p>The branches meet at the motor terminals. The main inverter switches at a relatively low frequency and delivers most of the fundamental current. A smaller, faster GaN inverter injects an opposing ripple current. The architecture lets me choose switching frequency and inductance for each branch based on the current it is meant to carry.</p>
+          <p>The trade-off is that the two branches can drive current into each other. Their controls and output inductors have to limit that circulating current while still giving the auxiliary stage enough bandwidth to cancel ripple at the motor.</p>
+        </section>
+
+        <section id="control">
+          <h2>Control and current sharing</h2>
+          <p>In the first bench demonstration, I used two commercial inverters and a field-oriented controller for each branch. The main inverter tracked its assigned share of the fundamental current. The auxiliary inverter used the measured motor current to correct the remaining tracking error. I presented the work at COMPEL 2026, where it received the <a href="https://stillwell.ece.illinois.edu/2026/08/17/delmar-and-bali-win-best-presentation-and-best-poster-awards-at-ieee-compel-2026/">Best Poster Award</a>.</p>
+        </section>
+
+        <section id="prototype">
+          <h2>Dedicated GaN auxiliary inverter</h2>
+          <p>I moved from commercial inverter boards to a dedicated six-level flying-capacitor auxiliary stage. Five phase-shifted cells per phase switch at 500 kHz, giving a nominal effective ripple frequency of 2.5 MHz. The FPGA coordinates the two stages with current feedback, voltage feedforward, and circulating-current suppression.</p>
+        </section>
+
+        <section id="results">
+          <h2>Measured current distortion</h2>
+          <p>At a 100 V DC bus and 25 kHz main switching frequency, the three-phase average broadband motor-current distortion measured through 1 MHz fell from 37.83% to 4.69% with active filtering. This test used a 90 µH main-branch inductor and a nominal 1.5 µH auxiliary inductor.</p>
+      <figure class="result-figure">
+        <figcaption>Measured motor-current distortion</figcaption>
+        <p class="small">Three-phase average, through 1 MHz</p>
+        <div class="result-series">
+          <div class="result-label"><span>Filter off</span><strong>37.83%</strong></div>
+          <div class="bar-track" aria-hidden="true"><div class="bar bar-off"></div></div>
+          <div class="result-label"><span>Filter on</span><strong>4.69%</strong></div>
+          <div class="bar-track" aria-hidden="true"><div class="bar bar-on"></div></div>
+          <div class="bar-scale small" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span></div>
+        </div>
+        <p class="figure-note">100 V DC bus · 25 kHz main inverter</p>
+      </figure>
+          <p>The <a href="https://stillwell.ece.illinois.edu/people/arjit-bali/">Stillwell Power Group research summary</a> documents this operating point. The six-level auxiliary stage is the subject of an accepted digest for IEEE APEC 2027.</p>
+        </section>
+
+        <section id="contribution">
+          <h2>My role</h2>
+          <p>I worked on the converter architecture, analytical and simulation models, FPGA control, and the bench and dynamometer tests. I used the measured current spectra to compare the two-inverter drive with and without active filtering.</p>
+        </section>
+
+        <section id="next">
+          <h2>Current work</h2>
+          <p>I’m refining ripple feedforward and studying how to scale the design for aircraft motor drives, including how the converter and motor might share a cryogenic cooling system.</p>
+        </section>
+
+        <div class="project-end">
+          <a class="text-link" href="multilevel-inverter.html">Earlier work on the seven-level inverter</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Arjit “AJ” Bali</span>
+      <a href="../assets/files/arjit-bali-resume.pdf">Résumé (PDF)</a>
+    </div>
+  </footer>
+</body>
+</html>
