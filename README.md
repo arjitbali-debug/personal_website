@@ -16,5 +16,7 @@ The homepage and four case studies use `assets/css/styles.css`. The public résu
 ## Credits
 
 - Portrait via the [Stillwell Power Group](https://stillwell.ece.illinois.edu/people/arjit-bali/).
-- Inverter board image via [Illinois CEME](https://ceme.ece.illinois.edu/files/2023/05/I-HANPC-PCB.jpg).
+- Active-filter phase board and Rose-Hulman optical-engine photographs from Arjit Bali’s research materials.
+- Seven-level inverter prototype photo via [Illinois CEME](https://ceme.ece.illinois.edu/projects/a-seven-level-interleaved-hybrid-active-neutral-point-clamped-converter-for-high-frequency-low-inductance-motors/).
+- Seven-level test bench from Fig. 13 of [Bali et al., IEEE Open Journal of Power Electronics](https://doi.org/10.1109/OJPEL.2025.3644673), resized from the original under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Geist is self-hosted. Its Open Font License is in `assets/fonts/`.

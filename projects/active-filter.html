@@ -16,10 +16,10 @@
     <div class="wrap header-inner">
       <a class="wordmark" href="../index.html" aria-label="AJ Bali home">AJ Bali</a>
       <nav class="main-nav" aria-label="Main navigation">
+        <a href="../index.html#story">About</a>
         <a href="../index.html#research">Research</a>
         <a href="../index.html#experience">Experience</a>
         <a href="../index.html#publications">Publications</a>
-        <a href="../index.html#story">About</a>
       </nav>
       <a class="header-contact" href="../index.html#contact">Contact</a>
     </div>
@@ -37,6 +37,11 @@
         <p class="project-deck">I’m building a motor drive that uses one inverter to supply most of the motor current and a second, faster inverter to cancel switching ripple.</p>
       </header>
       <div class="project-body">
+        <figure class="article-photo article-photo-wide">
+          <img src="../assets/img/active-filter-board.webp" alt="Assembled six-level GaN inverter board for one auxiliary phase" width="966" height="585">
+          <figcaption>One phase of the six-level GaN auxiliary inverter described in the <a href="https://apec2027.eventscribe.net/fsPopup.asp?PresentationID=1919416&amp;mode=presInfo">APEC 2027 digest</a>.</figcaption>
+        </figure>
+
         <section id="problem">
           <h2>Why low inductance matters</h2>
           <p>Low-inductance motors are attractive for high-frequency electric propulsion, but the windings provide little filtering of inverter switching ripple. A larger series inductor can clean up the current at the cost of mass and volume. I wanted to find out how much of that filtering a second inverter could do.</p>
@@ -61,19 +66,19 @@
         <section id="results">
           <h2>Measured current distortion</h2>
           <p>At a 100 V DC bus and 25 kHz main switching frequency, the three-phase average broadband motor-current distortion measured through 1 MHz fell from 37.83% to 4.69% with active filtering. This test used a 90 µH main-branch inductor and a nominal 1.5 µH auxiliary inductor.</p>
-      <figure class="result-figure">
-        <figcaption>Measured motor-current distortion</figcaption>
-        <p class="small">Three-phase average, through 1 MHz</p>
-        <div class="result-series">
-          <div class="result-label"><span>Filter off</span><strong>37.83%</strong></div>
-          <div class="bar-track" aria-hidden="true"><div class="bar bar-off"></div></div>
-          <div class="result-label"><span>Filter on</span><strong>4.69%</strong></div>
-          <div class="bar-track" aria-hidden="true"><div class="bar bar-on"></div></div>
-          <div class="bar-scale small" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span></div>
-        </div>
-        <p class="figure-note">100 V DC bus · 25 kHz main inverter</p>
-      </figure>
-          <p>The <a href="https://stillwell.ece.illinois.edu/people/arjit-bali/">Stillwell Power Group research summary</a> documents this operating point. The six-level auxiliary stage is the subject of an accepted digest for IEEE APEC 2027.</p>
+          <figure class="result-figure">
+            <figcaption>Measured motor-current distortion</figcaption>
+            <p class="small">Three-phase average through 1 MHz</p>
+            <div class="result-series">
+              <div class="result-label"><span>Filter off</span><strong>37.83%</strong></div>
+              <div class="bar-track" aria-hidden="true"><div class="bar bar-off"></div></div>
+              <div class="result-label"><span>Filter on</span><strong>4.69%</strong></div>
+              <div class="bar-track" aria-hidden="true"><div class="bar bar-on"></div></div>
+              <div class="bar-scale small" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span></div>
+            </div>
+            <p class="figure-note">100 V DC bus · 25 kHz main inverter</p>
+          </figure>
+          <p>This operating point is documented in the <a href="https://stillwell.ece.illinois.edu/people/arjit-bali/">Stillwell Power Group research summary</a>. The <a href="https://apec2027.eventscribe.net/fsPopup.asp?PresentationID=1919416&amp;mode=presInfo">APEC 2027 presentation</a> covers the six-level auxiliary stage and a separate set of test runs.</p>
         </section>
 
         <section id="contribution">
@@ -83,7 +88,7 @@
 
         <section id="next">
           <h2>Current work</h2>
-          <p>I’m refining ripple feedforward and studying how to scale the design for aircraft motor drives, including how the converter and motor might share a cryogenic cooling system.</p>
+          <p>I’m refining ripple feedforward and studying how to scale the design for aircraft motor drives, including how the converter and motor might share a cryogenic cooling system. I’m preparing a <a href="../index.html#publications">journal manuscript</a> on the modeling, control, and design of the drive.</p>
         </section>
 
         <div class="project-end">

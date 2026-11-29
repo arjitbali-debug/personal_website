@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://arjitbali-debug.github.io/personal_website/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Arjit “AJ” Bali | Power Electronics &amp; Motor Drives">
-  <meta property="og:description" content="I design and test inverters for electric propulsion. Explore my research, industry work, and résumé.">
+  <meta property="og:description" content="My path from engine research to electric vehicle controls and power electronics for electric aviation.">
   <meta property="og:url" content="https://arjitbali-debug.github.io/personal_website/">
   <meta property="og:image" content="https://arjitbali-debug.github.io/personal_website/assets/img/arjit-bali.jpg">
   <meta property="og:image:alt" content="Portrait of Arjit Bali outdoors">
@@ -42,86 +42,133 @@
     <div class="wrap header-inner">
       <a class="wordmark" href="#top" aria-label="AJ Bali home">AJ Bali</a>
       <nav class="main-nav" aria-label="Main navigation">
+        <a href="#story">About</a>
         <a href="#research">Research</a>
         <a href="#experience">Experience</a>
         <a href="#publications">Publications</a>
-        <a href="#story">About</a>
       </nav>
       <a class="header-contact" href="#contact">Contact</a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="research-focus">
-      <div class="wrap hero-copy">
-        <p class="hero-name" id="name">Arjit “AJ” Bali</p>
-        <h1 id="research-focus"><span>Power electronics</span> <span>for electric propulsion</span></h1>
-        <p class="hero-intro">I design and test inverters for low-inductance motors at the University of Illinois Urbana-Champaign.</p>
-        <div class="actions">
-          <a class="button" href="#research">Explore research</a>
-          <a class="text-link" href="assets/files/arjit-bali-resume.pdf">Résumé (PDF)</a>
+    <section class="wrap intro" id="story" aria-labelledby="name">
+      <div class="intro-main">
+        <p class="label" id="about-title">About me</p>
+        <h1 id="name">Arjit “AJ” Bali</h1>
+        <p class="intro-position" id="research-focus">I build and test motor drives for electric aircraft.</p>
+        <p class="intro-affiliation">ECE Ph.D. candidate at the University of Illinois Urbana-Champaign, advised by <a href="https://stillwell.ece.illinois.edu/people/dr-andrew-stillwell/">Andrew Stillwell</a>. Expected graduation <time datetime="2027-05">May 2027</time>.</p>
+
+        <div class="intro-story">
+          <p>I grew up in Delhi and Mumbai, tagging along to auto shows with my dad and taking apart RC cars at home. I started in combustion research at Rose-Hulman, where I built an optical engine to see how air and fuel mixed inside a cylinder. I went on to test fuel injectors at Keihin, then worked on rotor-position sensing and fleet diagnostics for electric cars at Rivian.</p>
+          <p>At Illinois, I’m bringing that same hands-on approach to electric flight. My research asks how to deliver clean current to a low-inductance motor without adding a bulky filter that offsets the motor’s weight savings.</p>
         </div>
-        <p class="availability">ECE Ph.D. candidate · Seeking full-time roles from May 2027</p>
+
+        <div class="actions">
+          <a class="button" href="assets/files/arjit-bali-resume.pdf">Résumé <span>PDF</span></a>
+          <a class="text-link" href="assets/files/arjit-bali-cv.pdf">Academic CV</a>
+        </div>
       </div>
+
+      <aside class="intro-aside" aria-label="Outside the lab">
+        <figure class="profile-photo">
+          <img src="assets/img/arjit-bali.jpg" alt="Arjit Bali outdoors in the fall" width="720" height="776" fetchpriority="high">
+        </figure>
+        <div class="off-hours" id="beyond">
+          <h2>Outside the lab</h2>
+          <p>I play drums, ride a Honda Grom, and like to see how mechanical watches work. I’ve also raced a triathlon and tried my hand at pottery.</p>
+        </div>
+      </aside>
     </section>
 
-    <section id="research" aria-label="Research">
-      <article class="feature" aria-labelledby="work-title">
-        <div class="wrap feature-inner">
+    <section class="section research-section" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <header class="section-heading">
+          <h2 id="research-title">Research</h2>
+          <p>For my master’s I used interleaved switching to reduce ripple with one inverter. My Ph.D. explores what changes when a separate inverter takes on the filtering.</p>
+        </header>
+
+        <article class="feature" aria-labelledby="work-title">
           <div class="feature-copy">
-            <p class="label">Ph.D. research</p>
-            <h2 id="work-title">Active-filter motor drive</h2>
-            <p>A main inverter supplies most of the motor current. A fast GaN inverter cancels switching ripple at the motor terminals.</p>
+            <p class="label">Ph.D. · University of Illinois</p>
+            <h3 id="work-title">Active-filter motor drive</h3>
+            <p>I built a six-level GaN inverter and programmed the FPGA that coordinates it with the main inverter. The main inverter supplies the current that produces torque. The faster GaN stage cancels switching ripple at the motor terminals.</p>
+
+            <div class="feature-result">
+              <p><strong>37.83% to 4.69%</strong></p>
+              <p>Measured broadband motor-current distortion through 1 MHz, with the filter off and on. Tested at a 100 V DC bus and 25 kHz main switching.</p>
+            </div>
+
             <a class="text-link" href="projects/active-filter.html">Read the active-filter case study</a>
           </div>
-
-          <figure class="result-figure feature-result">
-            <figcaption>Measured motor-current distortion</figcaption>
-            <p class="small">Three-phase average through 1 MHz</p>
-            <div class="result-series">
-              <div class="result-label"><span>Filter off</span><strong>37.83%</strong></div>
-              <div class="bar-track" aria-hidden="true"><div class="bar bar-off"></div></div>
-              <div class="result-label"><span>Filter on</span><strong>4.69%</strong></div>
-              <div class="bar-track" aria-hidden="true"><div class="bar bar-on"></div></div>
-              <div class="bar-scale small" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span></div>
-            </div>
-            <p class="figure-note">100 V DC bus · 25 kHz main inverter</p>
+          <figure class="feature-photo">
+            <img src="assets/img/active-filter-board.webp" alt="Assembled six-level GaN inverter board with two output inductors and a row of power transistors" width="966" height="585" loading="lazy">
+            <figcaption>One phase of the six-level GaN auxiliary inverter</figcaption>
           </figure>
-        </div>
-      </article>
+        </article>
 
-      <article class="section wrap prototype" aria-labelledby="prototype-title">
-        <div class="prototype-copy">
-          <p class="label">M.S. research</p>
-          <h2 id="prototype-title">Seven-level inverter for electric aircraft</h2>
-          <p>I built and tested an interleaved inverter that reduces switching ripple and DC-link capacitor stress in low-inductance motor drives.</p>
-          <dl class="prototype-facts">
-            <div><dt>10 kW</dt><dd>Prototype</dd></div>
-            <div><dt>98.8%</dt><dd>Peak efficiency</dd></div>
-            <div><dt>~25% lower</dt><dd>DC-link capacitor RMS current vs. a two-level inverter</dd></div>
-          </dl>
-          <a class="text-link" href="projects/multilevel-inverter.html">Read the seven-level inverter case study</a>
+        <div class="research-pair" id="education">
+          <article class="research-project" aria-labelledby="prototype-title">
+            <figure>
+              <img src="assets/img/ihanpc-prototype.webp" alt="Assembled three-phase seven-level inverter built from stacked printed circuit boards" width="1100" height="826" loading="lazy">
+              <figcaption>Assembled 10 kW prototype · <a href="https://ceme.ece.illinois.edu/projects/a-seven-level-interleaved-hybrid-active-neutral-point-clamped-converter-for-high-frequency-low-inductance-motors/">Illinois CEME</a></figcaption>
+            </figure>
+            <p class="label">M.S. · University of Illinois</p>
+            <h3 id="prototype-title">Seven-level inverter for electric aircraft</h3>
+            <p>For my master’s, I used smaller voltage steps and interleaving to reduce the filtering a low-inductance motor needs. The prototype reached <strong>98.8% peak efficiency</strong> and cut DC-link capacitor RMS current by about 25% versus a two-level inverter.</p>
+            <a class="text-link" href="projects/multilevel-inverter.html">Read the inverter case study</a>
+          </article>
+
+          <article class="research-project" id="undergraduate" aria-labelledby="optical-title">
+            <figure>
+              <img src="assets/img/rose-hulman-optical-engine.webp" alt="Rose-Hulman optical engine rig with an engine head mounted above a transparent cylinder and a camera aimed at it" width="1100" height="791" loading="lazy">
+              <figcaption>Optical-engine rig at Rose-Hulman</figcaption>
+            </figure>
+            <p class="label">B.S. · Rose-Hulman Institute of Technology</p>
+            <h3 id="optical-title">Optical-engine research</h3>
+            <p>I built a test rig to see how air moved inside a direct-injection engine at idle. With high-speed imaging and particle image velocimetry, I measured how changes to the intake and fuel injection affected mixing.</p>
+            <a class="text-link" href="projects/clean-combustion.html">Read the optical-engine case study</a>
+          </article>
         </div>
 
-        <figure class="work-photo">
-          <img src="assets/img/ihanpc-prototype.webp" alt="Board layout for the seven-level I-HANPC inverter" width="577" height="447" loading="lazy">
-          <figcaption>Seven-level I-HANPC board design · Illinois CEME</figcaption>
-        </figure>
-      </article>
+        <section class="related-work" aria-labelledby="related-title">
+          <h3 id="related-title">Other projects</h3>
+
+          <div class="related-grid">
+            <article class="related-item">
+              <h4>Solid-state pulsed power</h4>
+              <p>I worked on the PCB layout and gate-drive integration for a modular switching cell in a solid-state Marx generator.</p>
+              <a class="text-link" href="https://ceme.ece.illinois.edu/projects/compact-solid-state-pulsed-power-2/">Illinois pulsed-power project</a>
+            </article>
+            <article class="related-item">
+              <h4>Data center power supply cooling</h4>
+              <p>For an ARPA-E cooling testbed, I worked on power delivery and measurement for a heater that emulates a processor. I also co-authored an immersion-cooling study of server power supplies.</p>
+              <a class="text-link" href="https://doi.org/10.1109/ITherm55375.2024.10709424">IEEE ITherm paper</a>
+            </article>
+          </div>
+        </section>
+      </div>
     </section>
 
     <section class="section wrap" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading">
+      <header class="section-heading">
         <h2 id="experience-title">Experience</h2>
-        <a class="text-link" href="assets/files/arjit-bali-resume.pdf">Résumé (PDF)</a>
-      </div>
+      </header>
+
       <div class="entries">
         <article class="entry">
           <p class="entry-date">2021–present</p>
           <div>
             <h3>University of Illinois Urbana-Champaign</h3>
-            <p class="entry-role">Graduate Research Assistant · <a href="https://stillwell.ece.illinois.edu/people/arjit-bali/">Stillwell Power Group</a></p>
-            <p>Design, model, and validate motor drives for electric aviation. My work spans converter topology, PCB design, real-time control, and testing on the dynamometer.</p>
+            <p class="entry-role">Graduate Research Assistant · Stillwell Power Group</p>
+            <p>As the group’s first Ph.D. student, I helped set up the power electronics lab and develop a shared controls platform for new prototypes.</p>
+          </div>
+        </article>
+        <article class="entry">
+          <p class="entry-date">Two summer internships</p>
+          <div>
+            <h3>Anduril Industries</h3>
+            <p class="entry-role">Engineering intern</p>
           </div>
         </article>
         <article class="entry">
@@ -129,15 +176,8 @@
           <div>
             <h3>Rivian</h3>
             <p class="entry-role">Motor Controls &amp; Integration Intern</p>
-            <p>Developed software to estimate rotor position from resolver signals and built automated analysis of diagnostic trouble codes across vehicle firmware versions. <a href="projects/motor-controls.html">Motor controls case study</a></p>
-          </div>
-        </article>
-        <article class="entry">
-          <p class="entry-date">2020–2021</p>
-          <div>
-            <h3>ChargeZone</h3>
-            <p class="entry-role">EV Charging Infrastructure Intern</p>
-            <p>Worked on connected charging-station monitoring and integration of CCS2 and CHAdeMO charging standards.</p>
+            <p>I developed software to estimate traction-motor position from resolver signals and automated the analysis of diagnostic trouble codes across vehicle software releases.</p>
+            <a class="entry-link" href="projects/motor-controls.html">Read the motor-controls case study</a>
           </div>
         </article>
         <article class="entry">
@@ -145,25 +185,36 @@
           <div>
             <h3>Keihin North America</h3>
             <p class="entry-role">Advanced Research &amp; Testing Engineer</p>
-            <p>Automated injector test analysis in MATLAB, cutting turnaround time in half. Designed test fixtures and contributed to SAE J2713 and J2715 through the gasoline fuel-injection standards committee. <a href="projects/clean-combustion.html">Optical engine and injector testing case study</a></p>
+            <p>I designed precision test fixtures, automated fuel-injector data analysis in MATLAB, and helped update SAE fuel-injector test standards. The automation cut test turnaround time in half.</p>
           </div>
         </article>
+      </div>
+
+      <div class="experience-notes">
+        <p><strong>Earlier internships</strong><br>Autocar India, Porsche India, and Cummins India.</p>
+        <p><strong>Teaching and service</strong><br>I supported the Electric Machinery lab at Illinois and lead speaker relations for <a href="https://peci.ece.illinois.edu/">PECI 2027</a>, our student-run power and energy conference.</p>
       </div>
     </section>
 
     <section class="section section-tint" id="publications" aria-labelledby="publications-title">
       <div class="wrap">
-        <div class="section-heading">
+        <header class="section-heading split-heading">
           <h2 id="publications-title">Publications</h2>
           <a class="text-link" href="https://scholar.google.com/citations?user=mUV_NK0AAAAJ">Google Scholar</a>
-        </div>
+        </header>
         <ul class="entries publications">
+          <li class="entry">
+            <p class="entry-date">In preparation</p>
+            <div>
+              <h3>Modeling, Control, and Design of a GaN Flying-Capacitor Active-Filter Motor Drive</h3>
+              <p>Working title · Target journal <cite>IEEE Transactions on Power Electronics</cite></p>
+            </div>
+          </li>
           <li class="entry">
             <p class="entry-date">APEC 2027</p>
             <div>
-              <h3>A Six-Level GaN Flying-Capacitor Auxiliary Inverter for Active-Filter Motor Drives</h3>
-              <p>A. Bali and A. Stillwell · Accepted digest</p>
-              <a class="publication-link" href="projects/active-filter.html#results">Prototype results</a>
+              <h3><a class="title-link" href="https://apec2027.eventscribe.net/fsPopup.asp?PresentationID=1919416&amp;mode=presInfo">A Six-Level GaN Flying-Capacitor Multilevel Auxiliary Inverter for an Active-Filter Motor-Drive Architecture</a></h3>
+              <p>A. Bali and A. Stillwell · Accepted digest · Scheduled for March 2027</p>
             </div>
           </li>
           <li class="entry">
@@ -171,14 +222,28 @@
             <div>
               <h3>A Dual-FOC Active-Filter Motor-Drive Architecture for High-Frequency Low-Inductance Machines</h3>
               <p>A. Bali and A. Stillwell · IEEE COMPEL, Cambridge, UK</p>
-              <a class="publication-link" href="https://stillwell.ece.illinois.edu/2026/08/17/delmar-and-bali-win-best-presentation-and-best-poster-awards-at-ieee-compel-2026/">Best Poster Award</a>
+              <a class="entry-link" href="https://stillwell.ece.illinois.edu/2026/08/17/delmar-and-bali-win-best-presentation-and-best-poster-awards-at-ieee-compel-2026/">Best Poster Award</a>
             </div>
           </li>
           <li class="entry">
             <p class="entry-date">OJPEL 2026</p>
             <div>
               <h3><a class="title-link" href="https://doi.org/10.1109/OJPEL.2025.3644673">Analysis and Design of a Multilevel Interleaved Hybrid Active Neutral Point Clamped Inverter for Electric Aircraft Propulsion</a></h3>
-              <p>A. Bali, X. Zhang, A. Bose, K. S. Haran, and A. Stillwell · IEEE Open Journal of Power Electronics, vol. 7, pp. 209–225</p>
+              <p>A. Bali, X. Zhang, A. Bose, K. S. Haran, and A. Stillwell · <cite>IEEE Open Journal of Power Electronics</cite>, vol. 7, pp. 209–225</p>
+            </div>
+          </li>
+          <li class="entry">
+            <p class="entry-date">ECCE 2024</p>
+            <div>
+              <h3><a class="title-link" href="https://doi.org/10.1109/ECCE55643.2024.10861656">A Generalized Multilevel Inverter &amp; Slotless Permanent Magnet Motor-Drive Co-Design Framework</a></h3>
+              <p>A. Bose, A. Bali, K. S. Haran, and A. Stillwell · IEEE ECCE</p>
+            </div>
+          </li>
+          <li class="entry">
+            <p class="entry-date">ITherm 2024</p>
+            <div>
+              <h3><a class="title-link" href="https://doi.org/10.1109/ITherm55375.2024.10709424">Single-Phase and Two-Phase Liquid Immersion Cooling of Data Center Power Supply Units for Heat Capture</a></h3>
+              <p>H. Qiu, P. Kabirzadeh, V. S. Garimella, A. Bali, K. Gurusami, K. J. Lee, A. Stillwell, T. Salamon, and N. Miljkovic · IEEE ITherm</p>
             </div>
           </li>
           <li class="entry">
@@ -196,67 +261,14 @@
             </div>
           </li>
         </ul>
-        <details class="more-publications">
-          <summary>More publications</summary>
-          <ul class="entries publications">
-            <li class="entry">
-              <p class="entry-date">ECCE 2024</p>
-              <div>
-                <h3><a class="title-link" href="https://doi.org/10.1109/ECCE55643.2024.10861656">A Generalized Multilevel Inverter &amp; Slotless Permanent Magnet Motor-Drive Co-Design Framework</a></h3>
-                <p>A. Bose, A. Bali, K. S. Haran, and A. Stillwell</p>
-              </div>
-            </li>
-            <li class="entry">
-              <p class="entry-date">ITherm 2024</p>
-              <div>
-                <h3><a class="title-link" href="https://doi.org/10.1109/ITherm55375.2024.10709424">Single-Phase and Two-Phase Liquid Immersion Cooling of Data Center Power Supply Units for Heat Capture</a></h3>
-                <p>H. Qiu, P. Kabirzadeh, V. Garimella, A. Bali, et al.</p>
-              </div>
-            </li>
-          </ul>
-        </details>
       </div>
-    </section>
-
-    <section class="section wrap" id="story" aria-labelledby="about-title">
-      <div class="section-heading">
-        <h2 id="about-title">About me</h2>
-      </div>
-      <div class="about-layout">
-        <figure class="about-photo">
-          <img src="assets/img/arjit-bali.jpg" alt="Arjit Bali smiling outdoors in the fall" width="720" height="776" loading="lazy">
-          <figcaption>Photo via the Stillwell Power Group</figcaption>
-        </figure>
-        <div class="about-story">
-          <p>As a kid in India, I’d tag along with my dad to auto shows and take apart RC cars at home. Growing up in Delhi and Mumbai also made me curious about what it would take to make the vehicles I liked less polluting.</p>
-          <p>I started out in mechanical engineering at Rose-Hulman, where I built an optical engine to see how fuel and air actually mixed inside a cylinder. That project took me to Keihin’s fuel systems lab. Working in EV charging later pulled me toward electrical engineering. At Illinois, I still like building experiments that can tell me where my model is wrong.</p>
-          <div class="off-hours" id="beyond">
-            <h3>Outside the lab</h3>
-            <p>I play drums, ride a Honda Grom, and can spend an afternoon looking at mechanical watch movements. I also like cycling and hiking with friends.</p>
-          </div>
-        </div>
-      </div>
-      <aside class="about-sidebar" aria-label="Education and service">
-        <div id="education">
-          <h3>Education</h3>
-          <dl class="about-facts">
-            <div><dt>Ph.D., Electrical &amp; Computer Engineering</dt><dd>Illinois · Expected May 2027</dd></div>
-            <div><dt>M.S., Electrical &amp; Computer Engineering</dt><dd>Illinois · 2023</dd></div>
-            <div><dt>B.S., Mechanical Engineering</dt><dd>Rose-Hulman · 2018</dd></div>
-          </dl>
-        </div>
-        <div class="service">
-          <h3>On campus</h3>
-          <p>I lead speaker relations for <a href="https://peci.ece.illinois.edu/">PECI 2027</a>, the student-run Power &amp; Energy Conference at Illinois.</p>
-        </div>
-      </aside>
     </section>
 
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
         <div>
           <h2 id="contact-title">Contact</h2>
-          <p>I’m looking for full-time roles designing power converters, motor drives, or electric propulsion systems after my Ph.D.</p>
+          <p>I’m looking for full-time work in power electronics, motor drives, or electric propulsion after my Ph.D.</p>
         </div>
         <div class="contact-actions">
           <a class="contact-email" href="mailto:arjitb2@illinois.edu">arjitb2@illinois.edu</a>
