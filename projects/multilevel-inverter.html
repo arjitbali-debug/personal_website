@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Seven-level inverter for electric aircraft | Arjit Bali</title>
+  <title>Seven-level SiC/GaN inverter | Arjit Bali</title>
   <meta name="description" content="I designed and tested a 10 kW interleaved inverter that reduces the filtering burden of a low-inductance motor and the RMS current in the DC-link capacitors.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://arjitbali-debug.github.io/personal_website/projects/multilevel-inverter.html">
@@ -16,10 +16,10 @@
     <div class="wrap header-inner">
       <a class="wordmark" href="../index.html" aria-label="AJ Bali home">AJ Bali</a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="../index.html#story">About</a>
         <a href="../index.html#research">Research</a>
         <a href="../index.html#experience">Experience</a>
         <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#story">About</a>
       </nav>
       <a class="header-contact" href="../index.html#contact">Contact</a>
     </div>
@@ -33,7 +33,7 @@
     <article>
       <header class="project-intro">
         <p class="label">M.S. thesis · Illinois · 2023</p>
-        <h1>Seven-level inverter for electric aircraft</h1>
+        <h1>Seven-level SiC/GaN inverter</h1>
         <p class="project-deck">I designed and tested a 10 kW interleaved inverter that reduces the filtering burden of a low-inductance motor and the RMS current in the DC-link capacitors.</p>
       </header>
       <div class="project-body">
@@ -43,9 +43,9 @@
         </figure>
 
         <dl class="project-facts" aria-label="Measured prototype performance">
-          <div><dt>98.8%</dt><dd>Peak efficiency</dd></div>
+          <div><dt>98.8%</dt><dd>Peak efficiency in single-phase tests at 1 kV DC</dd></div>
           <div><dt>600 kHz</dt><dd>Effective output switching frequency</dd></div>
-          <div><dt>~25% lower</dt><dd>DC-link capacitor RMS current vs. a two-level inverter</dd></div>
+          <div><dt>~25% lower</dt><dd>DC-link capacitor RMS current vs. in-phase operation of the same converter</dd></div>
         </dl>
 
         <section id="motivation">
@@ -69,10 +69,10 @@
 
         <section id="results">
           <h2>What the hardware showed</h2>
-          <p>The 10 kW prototype reached 98.8% peak efficiency and output current THD below 5% in the reported tests. Relative to a conventional two-level inverter, the experimental design reduced DC-link capacitor RMS current by about 25%. Lower capacitor current matters because it can reduce the amount of capacitance needed to stay within the capacitor bank’s thermal limits.</p>
+          <p>The 10 kW prototype reached 98.8% peak efficiency in single-phase tests at 1 kV DC and demonstrated output-voltage THD below 5% in the reported tests. Interleaving reduced DC-link capacitor RMS current by about 25% compared with operating the same converter in phase. That lowers the ripple-current rating required of the capacitor bank.</p>
           <ul class="link-list">
             <li><a href="https://doi.org/10.1109/OJPEL.2025.3644673">IEEE journal article</a></li>
-            <li><a href="https://www.ideals.illinois.edu/items/129195">M.S. thesis</a></li>
+            <li><a href="https://hdl.handle.net/2142/122005">M.S. thesis</a></li>
           </ul>
         </section>
 

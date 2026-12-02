@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Active-filter motor drive | Arjit Bali</title>
+  <title>Shunt active-filter motor drive | Arjit Bali</title>
   <meta name="description" content="I’m building a motor drive that uses one inverter to supply most of the motor current and a second, faster inverter to cancel switching ripple.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://arjitbali-debug.github.io/personal_website/projects/active-filter.html">
@@ -16,10 +16,10 @@
     <div class="wrap header-inner">
       <a class="wordmark" href="../index.html" aria-label="AJ Bali home">AJ Bali</a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="../index.html#story">About</a>
         <a href="../index.html#research">Research</a>
         <a href="../index.html#experience">Experience</a>
         <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#story">About</a>
       </nav>
       <a class="header-contact" href="../index.html#contact">Contact</a>
     </div>
@@ -33,13 +33,13 @@
     <article>
       <header class="project-intro">
         <p class="label">Ph.D. research · Stillwell Power Group</p>
-        <h1>Active-filter motor drive</h1>
-        <p class="project-deck">I’m building a motor drive that uses one inverter to supply most of the motor current and a second, faster inverter to cancel switching ripple.</p>
+        <h1>Shunt active-filter motor drive</h1>
+        <p class="project-deck">I built a dual-inverter drive to cancel switching ripple at the motor terminals and reduce the main output inductance needed for low-inductance aircraft propulsion motors.</p>
       </header>
       <div class="project-body">
         <figure class="article-photo article-photo-wide">
           <img src="../assets/img/active-filter-board.webp" alt="Assembled six-level GaN inverter board for one auxiliary phase" width="966" height="585">
-          <figcaption>One phase of the six-level GaN auxiliary inverter described in the <a href="https://apec2027.eventscribe.net/fsPopup.asp?PresentationID=1919416&amp;mode=presInfo">APEC 2027 digest</a>.</figcaption>
+          <figcaption>One phase of the six-level GaN auxiliary inverter. <a href="https://apec2027.eventscribe.net/fsPopup.asp?PresentationID=1919416&amp;mode=presInfo">APEC 2027 presentation</a></figcaption>
         </figure>
 
         <section id="problem">
@@ -55,12 +55,12 @@
 
         <section id="control">
           <h2>Control and current sharing</h2>
-          <p>In the first bench demonstration, I used two commercial inverters and a field-oriented controller for each branch. The main inverter tracked its assigned share of the fundamental current. The auxiliary inverter used the measured motor current to correct the remaining tracking error. I presented the work at COMPEL 2026, where it received the <a href="https://stillwell.ece.illinois.edu/2026/08/17/delmar-and-bali-win-best-presentation-and-best-poster-awards-at-ieee-compel-2026/">Best Poster Award</a>.</p>
+          <p>In the first bench demonstration, I used two commercial inverters. A dual field-oriented controller used separate feedback for the main branch and the motor terminals. This let us share the fundamental current and cancel switching ripple in hardware. I presented the work at COMPEL 2026, where it received the <a href="https://stillwell.ece.illinois.edu/2026/08/17/delmar-and-bali-win-best-presentation-and-best-poster-awards-at-ieee-compel-2026/">Best Poster Award</a>.</p>
         </section>
 
         <section id="prototype">
           <h2>Dedicated GaN auxiliary inverter</h2>
-          <p>I moved from commercial inverter boards to a dedicated six-level flying-capacitor auxiliary stage. Five phase-shifted cells per phase switch at 500 kHz, giving a nominal effective ripple frequency of 2.5 MHz. The FPGA coordinates the two stages with current feedback, voltage feedforward, and circulating-current suppression.</p>
+          <p>I designed and brought up a dedicated six-level flying-capacitor auxiliary stage. Five phase-shifted cells per phase switch at 500 kHz, giving a nominal effective ripple frequency of 2.5 MHz. I implemented current feedback, voltage feedforward, and zero-sequence control on the FPGA to suppress circulating current. A custom finite impulse response (FIR) correction reduces residual switching ripple.</p>
         </section>
 
         <section id="results">
@@ -78,17 +78,17 @@
             </div>
             <p class="figure-note">100 V DC bus · 25 kHz main inverter</p>
           </figure>
-          <p>This operating point is documented in the <a href="https://stillwell.ece.illinois.edu/people/arjit-bali/">Stillwell Power Group research summary</a>. The <a href="https://apec2027.eventscribe.net/fsPopup.asp?PresentationID=1919416&amp;mode=presInfo">APEC 2027 presentation</a> covers the six-level auxiliary stage and a separate set of test runs.</p>
+          <p>The drive reached the below-5% distortion benchmark with a 90 µH main output inductor. The standalone reference used 300 µH to reach the same benchmark. The group documents the active-filter measurements in the <a href="https://stillwell.ece.illinois.edu/people/arjit-bali/">Stillwell Power Group research summary</a>.</p>
         </section>
 
         <section id="contribution">
-          <h2>My role</h2>
-          <p>I worked on the converter architecture, analytical and simulation models, FPGA control, and the bench and dynamometer tests. I used the measured current spectra to compare the two-inverter drive with and without active filtering.</p>
+          <h2>DC-link and EMI testing</h2>
+          <p>I modeled how fundamental-current sharing reduces RMS current in the DC-link capacitors, which informs capacitor bank sizing. I also built a test bench with a line impedance stabilization network (LISN). I’m using it to evaluate conducted emissions and common-mode filtering with RTCA DO-160G Section 21 as the test reference.</p>
         </section>
 
         <section id="next">
           <h2>Current work</h2>
-          <p>I’m refining ripple feedforward and studying how to scale the design for aircraft motor drives, including how the converter and motor might share a cryogenic cooling system. I’m preparing a <a href="../index.html#publications">journal manuscript</a> on the modeling, control, and design of the drive.</p>
+          <p>I’m studying how to scale the design to multi-kilovolt DC buses and how the converter might integrate with cryogenic propulsion motors. I’m preparing a <a href="../index.html#publications">journal manuscript</a> on the modeling, control, and design of the drive.</p>
         </section>
 
         <div class="project-end">
