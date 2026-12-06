@@ -42,7 +42,11 @@
           <p class="label">Ph.D. research · University of Illinois</p>
           <h1>Active-filter motor drive</h1>
           <p class="project-deck">I built a dual-inverter drive for low-inductance aircraft propulsion motors. A main inverter supplies torque-producing current while a custom GaN stage cancels switching ripple at the motor terminals.</p>
-          <a class="text-link" href="https://stillwell.ece.illinois.edu/2026/08/17/delmar-and-bali-win-best-presentation-and-best-poster-awards-at-ieee-compel-2026/">Best Poster Award · IEEE COMPEL 2026</a>
+          <nav class="case-links" aria-label="In this case study">
+            <a class="text-link" href="#architecture">Power stage</a>
+            <a class="text-link" href="#control">Control architecture</a>
+            <a class="text-link" href="#results">Test results</a>
+          </nav>
         </header>
         <figure class="article-photo case-hero-photo">
           <img src="../assets/img/fcml-phase-hero.webp" srcset="../assets/img/active-filter-board.webp 966w, ../assets/img/fcml-phase-hero.webp 1321w" sizes="(max-width: 650px) 84vw, (max-width: 1350px) 42vw, 530px" alt="Assembled six-level GaN auxiliary inverter phase board" width="1321" height="800" fetchpriority="high">
@@ -64,12 +68,45 @@
 
         <section id="architecture">
           <h2>Two inverters, each sized for its job</h2>
-          <p>I kept the main inverter at 25 kHz and put a faster, lower-current inverter in parallel at the motor terminals. The main stage carries nearly all the fundamental current. The auxiliary injects an opposing ripple current, so its inductance and switching frequency can be sized for fast correction. Smaller voltage steps and interleaving help the auxiliary limit its own ripple even with a 1.5 µH nominal output inductor.</p>
+          <div class="figure-grid">
+            <p>I ran the main inverter at 25 kHz to supply nearly all the fundamental current. The faster auxiliary injects an opposing ripple current through a nominal 1.5 µH inductor. Smaller voltage steps and interleaving limit the ripple the auxiliary generates itself.</p>
+            <figure class="article-photo">
+              <a href="../assets/img/active-filter-power-architecture.webp" aria-label="Open full-size active-filter power-stage schematic">
+                <img src="../assets/img/active-filter-power-architecture.webp" alt="The main voltage-source inverter and parallel six-level auxiliary inverter share a DC bus and connect to the same motor terminals through separate inductors" width="996" height="812" loading="lazy" decoding="async">
+              </a>
+              <figcaption>The main inverter supplies the fundamental current through <var>L</var><sub>main</sub>. The auxiliary injects ripple compensation through <var>L</var><sub>aux</sub>. Bali and Stillwell, APEC 2027 manuscript, Fig. 2.</figcaption>
+            </figure>
+          </div>
         </section>
 
         <section id="control">
-          <h2>Coordinating the parallel branches</h2>
-          <p>Connecting the inverters in parallel creates a path for circulating current. I first demonstrated dual field-oriented control with two commercial inverters using separate main-branch and motor-terminal feedback. In the custom drive, I implemented the control on an FPGA with voltage feedforward and zero-sequence current control.</p>
+          <h2>Dual field-oriented control</h2>
+          <p>I implemented two field-oriented control loops on an FPGA. The main loop regulates its own branch current in <var>dq0</var>, with a zero-sequence current target of zero to suppress circulation. The auxiliary loop uses motor-terminal <var>dq</var> current feedback, so it can correct ripple from the main branch that reaches the motor. Both loops use the same rotor angle.</p>
+          <figure class="article-photo">
+            <a href="../assets/img/active-filter-dual-foc.webp" aria-label="Open full-size dual field-oriented control diagram">
+              <img src="../assets/img/active-filter-dual-foc.webp" alt="Two control loops with separate feedback paths. The main loop measures main-branch dq0 current and the auxiliary loop measures motor-terminal dq current" width="1968" height="600" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Dual-FOC feedback paths. The diagram omits supplemental voltage feedforward. Bali and Stillwell, APEC 2027 manuscript, Fig. 3.</figcaption>
+          </figure>
+          <p>The factor <var>α</var> scales the main branch’s fundamental-current reference. For the custom GaN prototype tests below, I set <var>α</var> to one and enabled voltage feedforward to improve ripple cancellation.</p>
+        </section>
+
+        <section id="validation">
+          <h2>First hardware validation</h2>
+          <p>I first tested the controller on two commercial two-level GaN inverters at 50 V DC. That setup let me vary the commanded fundamental-current share before integrating the custom six-level auxiliary stage.</p>
+          <figure class="article-photo">
+            <a href="../assets/img/compel-control-validation.webp" aria-label="Open full-size COMPEL hardware validation figure">
+              <img src="../assets/img/compel-control-validation.webp" alt="ZedBoard FPGA, two EPC9196 inverter boards, and a ThinGap TG 7150 motor alongside three measured motor phase currents" width="2076" height="700" loading="lazy" decoding="async">
+            </a>
+            <figcaption>The ZedBoard FPGA drove two EPC9196 inverters. The traces show the measured three-phase motor-terminal currents. Bali and Stillwell, IEEE COMPEL 2026, Fig. 4.</figcaption>
+          </figure>
+          <figure class="article-photo">
+            <a href="../assets/img/compel-current-sharing.webp" aria-label="Open full-size measured fundamental-current-sharing plots">
+              <img src="../assets/img/compel-current-sharing.webp" alt="Three sets of phase A current traces. The auxiliary branch carries more fundamental current as the commanded main-to-auxiliary split changes from 100:0 to 80:20 to 50:50" width="2076" height="676" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Measured phase A currents at commanded main-to-auxiliary fundamental-current splits of 100:0, 80:20, and 50:50. As the commanded auxiliary share increases, its fundamental-current component grows alongside the compensating ripple. Bali and Stillwell, IEEE COMPEL 2026, Fig. 6.</figcaption>
+          </figure>
+          <p><a class="text-link" href="https://stillwell.ece.illinois.edu/2026/08/17/delmar-and-bali-win-best-presentation-and-best-poster-awards-at-ieee-compel-2026/">Best Poster Award · IEEE COMPEL 2026 <span aria-hidden="true">→</span></a></p>
         </section>
 
         <section id="prototype">
