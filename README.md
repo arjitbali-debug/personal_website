@@ -1,6 +1,6 @@
 # Arjit “AJ” Bali | Personal website
 
-The [portfolio](https://arjitbali-debug.github.io/personal_website/) uses static HTML and CSS on GitHub Pages. Its three case studies cover active-filter motor drives, interleaved SiC/GaN power converters, and EV traction controls. The project pages and résumé and CV downloads use relative URLs.
+The [portfolio](https://arjitbali.com/) uses static HTML and CSS on GitHub Pages. Its three case studies cover active-filter motor drives, interleaved SiC/GaN power converters, and EV traction controls. The project pages and résumé and CV downloads use relative URLs.
 
 Serve the repository root with `python3 -m http.server 8000` and open [localhost:8000](http://localhost:8000) to preview the site. GitHub Pages serves the root of the publishing branch. Keep `.nojekyll` and the existing URLs when updating the site. When the stylesheet changes, update its `?v=` value on the homepage and project pages so browsers fetch the matching revision.
 
