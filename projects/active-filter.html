@@ -3,9 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shunt active-filter motor drive | Arjit Bali</title>
-  <meta name="description" content="I’m building a motor drive that uses one inverter to supply most of the motor current and a second, faster inverter to cancel switching ripple.">
-  <meta name="theme-color" content="#ffffff">
+  <title>Active-filter motor drive | Arjit Bali</title>
+  <meta name="description" content="A custom six-level GaN auxiliary inverter cancels switching ripple in a low-inductance motor. See the phase board, the FPGA controls, and the dynamometer results.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Active-filter motor drive | Arjit Bali">
+  <meta property="og:description" content="How I split current delivery and ripple cancellation between two inverters, then tested the design on a dynamometer.">
+  <meta property="og:url" content="https://arjitbali-debug.github.io/personal_website/projects/active-filter.html">
+  <meta property="og:image" content="https://arjitbali-debug.github.io/personal_website/assets/img/fcml-phase-hero.webp">
+  <meta property="og:image:alt" content="Six-level GaN auxiliary inverter phase board">
   <link rel="canonical" href="https://arjitbali-debug.github.io/personal_website/projects/active-filter.html">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="stylesheet" href="../assets/css/styles.css">
@@ -16,87 +21,114 @@
     <div class="wrap header-inner">
       <a class="wordmark" href="../index.html" aria-label="AJ Bali home">AJ Bali</a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="../index.html#research">Research</a>
+        <a href="../index.html#research">Work</a>
         <a href="../index.html#experience">Experience</a>
         <a href="../index.html#publications">Publications</a>
         <a href="../index.html#story">About</a>
       </nav>
-      <a class="header-contact" href="../index.html#contact">Contact</a>
+      <a class="header-contact" href="../index.html#contact">Contact <span aria-hidden="true">→</span></a>
     </div>
   </header>
+
   <main id="main" class="wrap project-page">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="../index.html">Home</a>
       <span aria-hidden="true">/</span>
-      <a href="../index.html#research">Research</a>
+      <a href="../index.html#research">Selected work</a>
     </nav>
     <article>
-      <header class="project-intro">
-        <p class="label">Ph.D. research · Stillwell Power Group</p>
-        <h1>Shunt active-filter motor drive</h1>
-        <p class="project-deck">I built a dual-inverter drive to cancel switching ripple at the motor terminals and reduce the main output inductance needed for low-inductance aircraft propulsion motors.</p>
-      </header>
-      <div class="project-body">
-        <figure class="article-photo article-photo-wide">
-          <img src="../assets/img/active-filter-board.webp" alt="Assembled six-level GaN inverter board for one auxiliary phase" width="966" height="585">
-          <figcaption>One phase of the six-level GaN auxiliary inverter. <a href="https://apec2027.eventscribe.net/fsPopup.asp?PresentationID=1919416&amp;mode=presInfo">APEC 2027 presentation</a></figcaption>
+      <div class="case-hero">
+        <header class="project-intro">
+          <p class="label">Ph.D. research · University of Illinois</p>
+          <h1>Active-filter motor drive</h1>
+          <p class="project-deck">I built a dual-inverter drive for low-inductance aircraft propulsion motors. A main inverter supplies torque-producing current while a custom GaN stage cancels switching ripple at the motor terminals.</p>
+          <a class="text-link" href="https://stillwell.ece.illinois.edu/2026/08/17/delmar-and-bali-win-best-presentation-and-best-poster-awards-at-ieee-compel-2026/">Best Poster Award · IEEE COMPEL 2026</a>
+        </header>
+        <figure class="article-photo case-hero-photo">
+          <img src="../assets/img/fcml-phase-hero.webp" srcset="../assets/img/active-filter-board.webp 966w, ../assets/img/fcml-phase-hero.webp 1321w" sizes="(max-width: 650px) 84vw, (max-width: 1350px) 42vw, 530px" alt="Assembled six-level GaN auxiliary inverter phase board" width="1321" height="800" fetchpriority="high">
+          <figcaption>One phase of the six-level flying-capacitor auxiliary inverter. Bali and Stillwell, APEC 2027 manuscript, Fig. 1.</figcaption>
         </figure>
+      </div>
 
+      <dl class="project-facts" aria-label="Prototype results and operating conditions">
+        <div><dt>37.83% to 4.69%</dt><dd>Motor-current distortion through 1 MHz at 90 µH main inductance per phase</dd></div>
+        <div><dt>70% less</dt><dd>Main-branch inductance than the 300 µH passive reference</dd></div>
+        <div><dt>500 kHz</dt><dd>Switching frequency per GaN cell, giving 2.5 MHz nominal effective ripple</dd></div>
+      </dl>
+
+      <div class="project-body">
         <section id="problem">
-          <h2>Why low inductance matters</h2>
-          <p>Low-inductance motors are attractive for high-frequency electric propulsion, but the windings provide little filtering of inverter switching ripple. A larger series inductor can clean up the current at the cost of mass and volume. I wanted to find out how much of that filtering a second inverter could do.</p>
+          <h2>The filtering trade-off</h2>
+          <p>A lightweight, low-inductance permanent-magnet motor leaves more switching ripple for the drive to handle. A conventional inverter can switch faster or use a larger series inductor. That puts the extra switching loss or filter mass in the branch that carries the full motor current.</p>
         </section>
 
         <section id="architecture">
-          <h2>Splitting the work between two inverters</h2>
-          <p>The branches meet at the motor terminals. The main inverter switches at a relatively low frequency and delivers most of the fundamental current. A smaller, faster GaN inverter injects an opposing ripple current. The architecture lets me choose switching frequency and inductance for each branch based on the current it is meant to carry.</p>
-          <p>The trade-off is that the two branches can drive current into each other. Their controls and output inductors have to limit that circulating current while still giving the auxiliary stage enough bandwidth to cancel ripple at the motor.</p>
+          <h2>Two inverters, each sized for its job</h2>
+          <p>I kept the main inverter at 25 kHz and put a faster, lower-current inverter in parallel at the motor terminals. The main stage carries nearly all the fundamental current. The auxiliary injects an opposing ripple current, so its inductance and switching frequency can be sized for fast correction. Smaller voltage steps and interleaving help the auxiliary limit its own ripple even with a 1.5 µH nominal output inductor.</p>
         </section>
 
         <section id="control">
-          <h2>Control and current sharing</h2>
-          <p>In the first bench demonstration, I used two commercial inverters. A dual field-oriented controller used separate feedback for the main branch and the motor terminals. This let us share the fundamental current and cancel switching ripple in hardware. I presented the work at COMPEL 2026, where it received the <a href="https://stillwell.ece.illinois.edu/2026/08/17/delmar-and-bali-win-best-presentation-and-best-poster-awards-at-ieee-compel-2026/">Best Poster Award</a>.</p>
+          <h2>Coordinating the parallel branches</h2>
+          <p>Connecting the inverters in parallel creates a path for circulating current. I first demonstrated dual field-oriented control with two commercial inverters using separate main-branch and motor-terminal feedback. In the custom drive, I implemented the control on an FPGA with voltage feedforward and zero-sequence current control.</p>
         </section>
 
         <section id="prototype">
-          <h2>Dedicated GaN auxiliary inverter</h2>
-          <p>I designed and brought up a dedicated six-level flying-capacitor auxiliary stage. Five phase-shifted cells per phase switch at 500 kHz, giving a nominal effective ripple frequency of 2.5 MHz. I implemented current feedback, voltage feedforward, and zero-sequence control on the FPGA to suppress circulating current. A custom finite impulse response (FIR) correction reduces residual switching ripple.</p>
+          <h2>The six-level GaN phase board</h2>
+          <p>I designed and brought up the phase PCB, integrated three boards with the main inverter, and tested the complete drive on a dynamometer. Each phase board contains five phase-shifted GaN cells. I placed local gate drives close to the switches, sized the ceramic flying-capacitor banks at their operating DC bias, and recessed the output inductor to reduce assembly height.</p>
+          <div class="figure-grid">
+            <figure class="article-photo">
+              <a href="../assets/img/fcml-board-top.webp" aria-label="Open full-size annotated photo of the top of the GaN board">
+                <img src="../assets/img/fcml-board-top.webp" alt="Top of the GaN phase board with labeled switches, gate drives, bypass capacitors, and recessed inductors" width="1920" height="723" loading="lazy">
+              </a>
+              <figcaption>Top of the phase board. The GaN switches, local gate drives, and recessed inductor positions are on this side.</figcaption>
+            </figure>
+            <figure class="article-photo">
+              <a href="../assets/img/fcml-board-bottom.webp" aria-label="Open full-size annotated photo of the bottom of the GaN board">
+                <img src="../assets/img/fcml-board-bottom.webp" alt="Bottom of the GaN phase board with four labeled flying-capacitor banks" width="1920" height="723" loading="lazy">
+              </a>
+              <figcaption>Bottom of the phase board. The four flying-capacitor banks operate at different DC biases.</figcaption>
+            </figure>
+          </div>
+          <p class="figure-note">Board annotations from Bali and Stillwell, APEC 2027 manuscript, Fig. 5.</p>
         </section>
 
         <section id="results">
-          <h2>Measured current distortion</h2>
-          <p>At a 100 V DC bus and 25 kHz main switching frequency, the three-phase average broadband motor-current distortion measured through 1 MHz fell from 37.83% to 4.69% with active filtering. This test used a 90 µH main-branch inductor and a nominal 1.5 µH auxiliary inductor.</p>
-          <figure class="result-figure">
-            <figcaption>Measured motor-current distortion</figcaption>
-            <p class="small">Three-phase average through 1 MHz</p>
-            <div class="result-series">
-              <div class="result-label"><span>Filter off</span><strong>37.83%</strong></div>
-              <div class="bar-track" aria-hidden="true"><div class="bar bar-off"></div></div>
-              <div class="result-label"><span>Filter on</span><strong>4.69%</strong></div>
-              <div class="bar-track" aria-hidden="true"><div class="bar bar-on"></div></div>
-              <div class="bar-scale small" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span></div>
-            </div>
-            <p class="figure-note">100 V DC bus · 25 kHz main inverter</p>
+          <h2>What the dynamometer showed</h2>
+          <figure class="article-photo article-photo-wide">
+            <a href="../assets/img/active-filter-waveforms.webp" aria-label="Open full-size measured current waveforms">
+              <img src="../assets/img/active-filter-waveforms.webp" alt="Measured main, auxiliary, and motor currents showing opposing ripple in the two inverter branches and smaller ripple at the motor" width="1713" height="743" loading="lazy">
+            </a>
+            <figcaption>Measured phase A currents. The auxiliary current opposes the main branch’s switching ripple, leaving a smaller ripple at the motor. Cropped from Bali and Stillwell, APEC 2027 manuscript, Fig. 7.</figcaption>
           </figure>
-          <p>The drive reached the below-5% distortion benchmark with a 90 µH main output inductor. The standalone reference used 300 µH to reach the same benchmark. The group documents the active-filter measurements in the <a href="https://stillwell.ece.illinois.edu/people/arjit-bali/">Stillwell Power Group research summary</a>.</p>
-        </section>
-
-        <section id="contribution">
-          <h2>DC-link and EMI testing</h2>
-          <p>I modeled how fundamental-current sharing reduces RMS current in the DC-link capacitors, which informs capacitor bank sizing. I also built a test bench with a line impedance stabilization network (LISN). I’m using it to evaluate conducted emissions and common-mode filtering with RTCA DO-160G Section 21 as the test reference.</p>
+          <p>I tested at 100 V DC, 25 kHz main switching, 375 rpm, and a 3 A q-axis command. The first inverter-only reference holds the main inductance fixed to isolate the effect of enabling the active filter. The second shows what additional passive inductance buys at the same switching frequency.</p>
+          <table class="case-results-table">
+            <caption>Measured three-phase motor-current distortion through 1 MHz</caption>
+            <thead>
+              <tr><th scope="col">Configuration</th><th scope="col">Main inductance per phase</th><th scope="col">Distortion</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Main inverter alone</th><td>90 µH</td><td>37.83%</td></tr>
+              <tr><th scope="row">Active filter enabled</th><td>90 µH</td><td><strong>4.69%</strong></td></tr>
+              <tr><th scope="row">Main inverter alone</th><td>300 µH</td><td>3.60%</td></tr>
+            </tbody>
+          </table>
+          <p class="figure-note">Inductances are nominal external values. The active-filter result is the mean of three runs and uses a nominal 1.5 µH auxiliary inductor per phase. The metric pools residual and fundamental current powers across three phases. The nominal 2.5 MHz auxiliary switching ripple is above the measurement band.</p>
         </section>
 
         <section id="next">
-          <h2>Current work</h2>
-          <p>I’m studying how to scale the design to multi-kilovolt DC buses and how the converter might integrate with cryogenic propulsion motors. I’m preparing a <a href="../index.html#publications">journal manuscript</a> on the modeling, control, and design of the drive.</p>
+          <h2>Next design questions</h2>
+          <p id="contribution">I’m investigating how fundamental-current sharing affects DC-link capacitor sizing and how the parallel branches affect conducted emissions. I built a line impedance stabilization network (LISN) test bench to measure emissions and evaluate common-mode filtering.</p>
         </section>
 
-        <div class="project-end">
-          <a class="text-link" href="multilevel-inverter.html">Earlier work on the seven-level inverter</a>
+        <div class="project-end case-links">
+          <a class="text-link" href="https://stillwell.ece.illinois.edu/people/arjit-bali/">Illinois lab results summary</a>
+          <a class="text-link" href="https://apec2027.eventscribe.net/fsPopup.asp?PresentationID=1919416&amp;mode=presInfo">APEC 2027 presentation</a>
+          <a class="text-link" href="multilevel-inverter.html">Next project · Seven-level inverter</a>
         </div>
       </div>
     </article>
   </main>
+
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>Arjit “AJ” Bali</span>
