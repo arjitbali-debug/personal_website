@@ -3,9 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Motor controls and fleet diagnostics | Arjit Bali</title>
-  <meta name="description" content="Software-based rotor-position estimation and fleet diagnostics for electric traction drives at Rivian.">
-  <meta name="theme-color" content="#ffffff">
+  <title>EV traction controls and diagnostics | Arjit Bali</title>
+  <meta name="description" content="Rotor-position estimation, resolver fault monitoring, and fleet diagnostics for electric traction drives at Rivian.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="EV traction controls and diagnostics | Arjit Bali">
+  <meta property="og:description" content="What I learned connecting motor-control algorithms with resolver signals and vehicle fleet data at Rivian.">
+  <meta property="og:url" content="https://arjitbali-debug.github.io/personal_website/projects/motor-controls.html">
   <link rel="canonical" href="https://arjitbali-debug.github.io/personal_website/projects/motor-controls.html">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="stylesheet" href="../assets/css/styles.css">
@@ -16,62 +19,60 @@
     <div class="wrap header-inner">
       <a class="wordmark" href="../index.html" aria-label="AJ Bali home">AJ Bali</a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="../index.html#research">Research</a>
+        <a href="../index.html#research">Work</a>
         <a href="../index.html#experience">Experience</a>
         <a href="../index.html#publications">Publications</a>
         <a href="../index.html#story">About</a>
       </nav>
-      <a class="header-contact" href="../index.html#contact">Contact</a>
+      <a class="header-contact" href="../index.html#contact">Contact <span aria-hidden="true">→</span></a>
     </div>
   </header>
+
   <main id="main" class="wrap project-page">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="../index.html">Home</a>
       <span aria-hidden="true">/</span>
-      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#research">Selected work</a>
     </nav>
     <article>
-      <header class="project-intro">
-        <p class="label">Rivian · Motor Controls &amp; Integration Intern · May–Aug 2023</p>
-        <h1>Motor controls and fleet diagnostics</h1>
-        <p class="project-deck">I developed software for rotor-position estimation in EV traction drives and automated part of the workflow engineers use to diagnose drivability issues across the fleet.</p>
-      </header>
+      <div class="case-hero case-hero-text">
+        <header class="project-intro" id="context">
+          <p class="label">Rivian · Motor Controls &amp; Integration · 2023</p>
+          <h1>EV traction controls and diagnostics</h1>
+          <p class="project-deck">I estimated rotor position from resolver signals inside a traction drive and helped engineers diagnose drivability issues across a vehicle fleet.</p>
+        </header>
+      </div>
+
       <dl class="project-facts" aria-label="Rivian project outcomes">
         <div><dt>About $50</dt><dd>Projected resolver hardware savings per vehicle</dd></div>
-        <div><dt>30%</dt><dd>Shorter turnaround for critical drivability fixes</dd></div>
+        <div><dt>30% shorter</dt><dd>Turnaround for critical drivability fixes</dd></div>
+        <div id="disclosures"><dt>3</dt><dd>Internal invention disclosures as primary inventor</dd></div>
       </dl>
-      <div class="project-body">
-        <section id="context">
-          <h2>Rotor position in an electric drivetrain</h2>
-          <p>A resolver provides analog signals that a motor controller uses to estimate rotor angle. Angle error shows up in how the controller commands current and torque, especially when the motor is accelerating quickly.</p>
-        </section>
 
+      <div class="project-body">
         <section id="rdc">
-          <h2>Software resolver-to-digital conversion</h2>
-          <p>I developed a software estimator that reads the resolver’s sine and cosine signals and produces a digital angle estimate. I compared model behavior against test data and looked at estimation error under high acceleration.</p>
+          <h2>Testing rotor-angle estimates under acceleration</h2>
+          <p>I developed software to convert a resolver’s analog sine and cosine signals into a digital rotor-angle estimate, with the goal of reducing dedicated conversion hardware. Because angle error affects the controller’s current and torque commands, I compared model behavior against test data under high acceleration, where the estimator has to keep up with fast changes in speed.</p>
         </section>
 
         <section id="faults">
-          <h2>Resolver fault monitoring</h2>
-          <p>I also developed monitoring logic for degraded resolver signals. I looked at what the controller could learn from the raw channels in real time and how quickly it could detect a bad estimate.</p>
+          <h2>Detecting degraded resolver signals</h2>
+          <p>I developed monitoring logic for degraded resolver signals and evaluated how quickly the controller could detect when a signal had deteriorated enough to compromise its position estimate.</p>
         </section>
 
         <section id="fleet">
-          <h2>Diagnostic data across the fleet</h2>
-          <p>I built an automated workflow to monitor diagnostic trouble codes across firmware releases. It gave the motor controls team a way to compare fault patterns across software versions and prioritize which drivability issues to investigate.</p>
+          <h2>Finding patterns across firmware releases</h2>
+          <p>I automated the analysis of diagnostic trouble codes across firmware releases. Comparing fault patterns across software versions gave the team a faster way to prioritize drivability investigations and reduced turnaround time for critical fixes by 30%.</p>
         </section>
 
-        <section id="disclosures">
-          <h2>Internal invention disclosures</h2>
-          <p>I was the primary inventor on three internal Rivian disclosures covering rotor-angle estimation, real-time resolver fault handling, and forecasting diagnostic trouble codes from fleet data.</p>
-        </section>
-
-        <div class="project-end">
-          <a class="text-link" href="../index.html#experience">Back to experience</a>
+        <div class="project-end case-links">
+          <a class="text-link" href="../index.html#experience">Engineering experience</a>
+          <a class="text-link" href="active-filter.html">Next project · Active-filter motor drive</a>
         </div>
       </div>
     </article>
   </main>
+
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>Arjit “AJ” Bali</span>
