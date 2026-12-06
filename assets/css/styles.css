@@ -125,8 +125,8 @@ h4 { font-size: 1.24rem; letter-spacing: -.026em; }
 .feature-copy > p:not(.label), .card-copy > p:not(.label), .related-item > p:not(.label), .experience-grid article > p:not(.label) { color: var(--muted); }
 .feature-copy .text-link, .card-copy .text-link { margin-top: .28rem; }
 .feature-figure { min-width: 0; }
-.feature-figure a { display: grid; place-items: center; min-height: 208px; border-radius: 5px; background: var(--white); }
-.feature-figure img { width: 100%; mix-blend-mode: multiply; }
+.feature-figure a { display: grid; place-items: center; min-height: 208px; border-radius: 5px; background: var(--field); isolation: isolate; }
+.feature-figure img { width: 100%; mix-blend-mode: darken; }
 figcaption { font-size: .83rem; color: var(--muted); line-height: 1.5; }
 .feature-figure figcaption { padding-top: .55rem; }
 
@@ -200,8 +200,12 @@ figcaption { font-size: .83rem; color: var(--muted); line-height: 1.5; }
 .project-body section > p { max-width: 72ch; }
 .article-photo { min-width: 0; }
 .project-body .article-photo, .figure-grid { margin-block: 1.25rem; }
-.article-photo img { width: 100%; border-radius: 6px; background: white; }
-.case-hero-photo img { max-height: 410px; object-fit: contain; background: var(--green-soft); padding: clamp(12px, 2vw, 22px); }
+.article-photo img { width: 100%; border-radius: 6px; }
+.paper-figure > a { display: block; isolation: isolate; border-radius: 6px; background: var(--paper); }
+/* Blend the exported paper background into the page, leaving darker linework intact. */
+.paper-figure img { mix-blend-mode: darken; }
+.case-hero-image { isolation: isolate; border-radius: 6px; background: var(--green-soft); padding: clamp(12px, 2vw, 22px); }
+.case-hero-photo img { max-height: 410px; object-fit: contain; }
 .case-hero-photo img[src*='fcml-phase-hero'] { mix-blend-mode: multiply; }
 .article-photo figcaption { margin-top: .5rem; }
 .figure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 25px; }

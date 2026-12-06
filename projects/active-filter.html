@@ -13,7 +13,7 @@
   <meta property="og:image:alt" content="Six-level GaN auxiliary inverter phase board">
   <link rel="canonical" href="https://arjitbali-debug.github.io/personal_website/projects/active-filter.html">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=9fe1d5a43208">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=63d08cc9f21b">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,7 +49,9 @@
           </nav>
         </header>
         <figure class="article-photo case-hero-photo">
-          <img src="../assets/img/fcml-phase-hero.webp" srcset="../assets/img/active-filter-board.webp 966w, ../assets/img/fcml-phase-hero.webp 1321w" sizes="(max-width: 650px) 84vw, (max-width: 1350px) 42vw, 530px" alt="Assembled six-level GaN auxiliary inverter phase board" width="1321" height="800" fetchpriority="high">
+          <div class="case-hero-image">
+            <img src="../assets/img/fcml-phase-hero.webp" srcset="../assets/img/active-filter-board.webp 966w, ../assets/img/fcml-phase-hero.webp 1321w" sizes="(max-width: 650px) 84vw, (max-width: 1350px) 42vw, 530px" alt="Assembled six-level GaN auxiliary inverter phase board" width="1321" height="800" fetchpriority="high">
+          </div>
           <figcaption>One phase of the six-level flying-capacitor auxiliary inverter. Bali and Stillwell, APEC 2027 manuscript, Fig. 1.</figcaption>
         </figure>
       </div>
@@ -70,7 +72,7 @@
           <h2>Two inverters, each sized for its job</h2>
           <div class="figure-grid">
             <p>I ran the main inverter at 25 kHz to supply nearly all the fundamental current. The faster auxiliary injects an opposing ripple current through a nominal 1.5 µH inductor. Smaller voltage steps and interleaving limit the ripple the auxiliary generates itself.</p>
-            <figure class="article-photo">
+            <figure class="article-photo paper-figure">
               <a href="../assets/img/active-filter-power-architecture.webp" aria-label="Open full-size active-filter power-stage schematic">
                 <img src="../assets/img/active-filter-power-architecture.webp" alt="The main voltage-source inverter and parallel six-level auxiliary inverter share a DC bus and connect to the same motor terminals through separate inductors" width="996" height="812" loading="lazy" decoding="async">
               </a>
@@ -82,7 +84,7 @@
         <section id="control">
           <h2>Dual field-oriented control</h2>
           <p>I implemented two field-oriented control loops on an FPGA. The main loop regulates its own branch current in <var>dq0</var>, with a zero-sequence current target of zero to suppress circulation. The auxiliary loop uses motor-terminal <var>dq</var> current feedback, so it can correct ripple from the main branch that reaches the motor. Both loops use the same rotor angle.</p>
-          <figure class="article-photo">
+          <figure class="article-photo paper-figure">
             <a href="../assets/img/active-filter-dual-foc.webp" aria-label="Open full-size dual field-oriented control diagram">
               <img src="../assets/img/active-filter-dual-foc.webp" alt="Two control loops with separate feedback paths. The main loop measures main-branch dq0 current and the auxiliary loop measures motor-terminal dq current" width="1968" height="600" loading="lazy" decoding="async">
             </a>
@@ -94,13 +96,13 @@
         <section id="validation">
           <h2>First hardware validation</h2>
           <p>I first tested the controller on two commercial two-level GaN inverters at 50 V DC. That setup let me vary the commanded fundamental-current share before integrating the custom six-level auxiliary stage.</p>
-          <figure class="article-photo">
+          <figure class="article-photo paper-figure">
             <a href="../assets/img/compel-control-validation.webp" aria-label="Open full-size COMPEL hardware validation figure">
               <img src="../assets/img/compel-control-validation.webp" alt="ZedBoard FPGA, two EPC9196 inverter boards, and a ThinGap TG 7150 motor alongside three measured motor phase currents" width="2076" height="700" loading="lazy" decoding="async">
             </a>
             <figcaption>The ZedBoard FPGA drove two EPC9196 inverters. The traces show the measured three-phase motor-terminal currents. Bali and Stillwell, IEEE COMPEL 2026, Fig. 4.</figcaption>
           </figure>
-          <figure class="article-photo">
+          <figure class="article-photo paper-figure">
             <a href="../assets/img/compel-current-sharing.webp" aria-label="Open full-size measured fundamental-current-sharing plots">
               <img src="../assets/img/compel-current-sharing.webp" alt="Three sets of phase A current traces. The auxiliary branch carries more fundamental current as the commanded main-to-auxiliary split changes from 100:0 to 80:20 to 50:50" width="2076" height="676" loading="lazy" decoding="async">
             </a>
@@ -113,13 +115,13 @@
           <h2>The six-level GaN phase board</h2>
           <p>I designed and brought up the phase PCB, integrated three boards with the main inverter, and tested the complete drive on a dynamometer. Each phase board contains five phase-shifted GaN cells. I placed local gate drives close to the switches, sized the ceramic flying-capacitor banks at their operating DC bias, and recessed the output inductor to reduce assembly height.</p>
           <div class="figure-grid">
-            <figure class="article-photo">
+            <figure class="article-photo paper-figure">
               <a href="../assets/img/fcml-board-top.webp" aria-label="Open full-size annotated photo of the top of the GaN board">
                 <img src="../assets/img/fcml-board-top.webp" alt="Top of the GaN phase board with labeled switches, gate drives, bypass capacitors, and recessed inductors" width="1920" height="723" loading="lazy">
               </a>
               <figcaption>Top of the phase board. The GaN switches, local gate drives, and recessed inductor positions are on this side.</figcaption>
             </figure>
-            <figure class="article-photo">
+            <figure class="article-photo paper-figure">
               <a href="../assets/img/fcml-board-bottom.webp" aria-label="Open full-size annotated photo of the bottom of the GaN board">
                 <img src="../assets/img/fcml-board-bottom.webp" alt="Bottom of the GaN phase board with four labeled flying-capacitor banks" width="1920" height="723" loading="lazy">
               </a>
@@ -131,7 +133,7 @@
 
         <section id="results">
           <h2>What the dynamometer showed</h2>
-          <figure class="article-photo article-photo-wide">
+          <figure class="article-photo paper-figure article-photo-wide">
             <a href="../assets/img/active-filter-waveforms.webp" aria-label="Open full-size measured current waveforms">
               <img src="../assets/img/active-filter-waveforms.webp" alt="Measured main, auxiliary, and motor currents showing opposing ripple in the two inverter branches and smaller ripple at the motor" width="1713" height="743" loading="lazy">
             </a>

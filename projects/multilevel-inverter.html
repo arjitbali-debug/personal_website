@@ -13,7 +13,7 @@
   <meta property="og:image:alt" content="Assembled three-phase seven-level inverter prototype">
   <link rel="canonical" href="https://arjitbali-debug.github.io/personal_website/projects/multilevel-inverter.html">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=9fe1d5a43208">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=63d08cc9f21b">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +45,9 @@
           <a class="text-link" href="https://doi.org/10.1109/OJPEL.2025.3644673">Read the IEEE journal article</a>
         </header>
         <figure class="article-photo case-hero-photo">
-          <img src="../assets/img/ihanpc-prototype.webp" alt="Assembled three-phase seven-level inverter built from three stacked circuit boards" width="1100" height="826" fetchpriority="high">
+          <div class="case-hero-image">
+            <img src="../assets/img/ihanpc-prototype.webp" alt="Assembled three-phase seven-level inverter built from three stacked circuit boards" width="1100" height="826" fetchpriority="high">
+          </div>
           <figcaption>Assembled three-phase prototype. <a href="https://ceme.ece.illinois.edu/projects/a-seven-level-interleaved-hybrid-active-neutral-point-clamped-converter-for-high-frequency-low-inductance-motors/">Photo via Illinois CEME</a>.</figcaption>
         </figure>
       </div>
@@ -89,7 +91,7 @@
         <section id="results">
           <h2>What changed when we interleaved</h2>
           <p>Running the same hardware with its branches interleaved and then in phase let us isolate the effect of phase shifting. Interleaving cut DC-link capacitor RMS current by about 25% across the tested load range. The 10 kW prototype also delivered output-voltage THD below 5% in the reported tests and achieved 98.8% peak efficiency during single-phase testing at a 1 kV DC bus.</p>
-          <figure class="article-photo article-photo-wide">
+          <figure class="article-photo paper-figure article-photo-wide">
             <a href="../assets/img/ihanpc-dc-link-current.webp" aria-label="Open full-size plot of measured DC-link capacitor RMS current">
               <img src="../assets/img/ihanpc-dc-link-current.webp" alt="Plot showing lower measured DC-link capacitor RMS current with interleaving than with in-phase switching across the tested load range" width="986" height="770" loading="lazy">
             </a>
